@@ -1,0 +1,17 @@
+[Unit]
+Description=XiaoAI Voice Director (v16) - 语音联动电视播放常驻服务
+Documentation=https://github.com/a914785280-wq/xiaoai-voice-director
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=%h
+# 如需自定义环境变量，取消下一行注释并填好文件
+# EnvironmentFile=%h/.config/voice-director.env
+ExecStart=/usr/bin/python3 %h/voice_director_fn.py watch
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=default.target

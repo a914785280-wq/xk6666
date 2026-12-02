@@ -1,0 +1,9 @@
+[Unit]
+Description=Update XiaoAI Voice Director APIS config
+After=network-online.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=%h
+# EnvironmentFile=%h/.config/voice-director.env
+ExecStart=/usr/bin/python3 %h/voice_apis_update.py
